@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro Chip Vault — Guide &amp; fonctionnalités</title>
+<meta name="description" content="Comment fonctionne Retro Chip Vault : encyclopédie de puces rétro, scanner IA, gestion de stock et aide au diagnostic. Guide illustré.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230c0c0d'/><rect x='28' y='28' width='44' height='44' rx='6' fill='none' stroke='%23ffd60a' stroke-width='9'/></svg>">
+<style>
+:root{
+  --bg:#0a100d;
+  --bg-soft:#0d1611;
+  --surface:#111a15;
+  --card:#16211b;
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.16);
+  --fg:#eef1ea;
+  --fg2:#9aaba1;
+  --fg3:#6f8076;
+  --gold:#e3bb62;
+  --accent:#8b84f5;
+  --accent-dim:rgba(139,132,245,.14);
+  --green:#4ec98a;
+  --orange:#f0a05a;
+  --pink:#e07ad4;
+  --radius:16px;
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.15;margin:0}
+h1{font-size:clamp(34px,5.2vw,58px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,16,13,.78);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.02em;flex:none}
+.brand .tile{
+  width:34px;height:34px;border-radius:9px;flex:none;
+  background:linear-gradient(140deg,#2a2a2e,#0c0c0d);
+  display:grid;place-items:center;color:#ffd60a;font-size:17px;
+  border:1px solid rgba(255,255,255,.08);
+}
+.brand small{display:block;font-size:9px;color:var(--fg3);letter-spacing:.18em;line-height:1}
+.brand b{font-size:14px;letter-spacing:.06em;line-height:1.15;display:block}
+nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;min-width:0;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{
+  color:var(--fg2);font-size:14px;padding:7px 11px;border-radius:9px;white-space:nowrap;
+  text-decoration:none;transition:.15s;
+}
+nav a:hover{color:var(--fg);background:rgba(255,255,255,.05);text-decoration:none}
+nav a.on{color:var(--fg);background:var(--accent-dim)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:76px 0 40px;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:-200px 0 auto 0;height:620px;
+  background:radial-gradient(60% 60% at 50% 0%,rgba(139,132,245,.20),transparent 70%);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(70% 55% at 50% 20%,#000,transparent 75%);
+}
+.hero .wrap{position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.22em;
+  color:var(--gold);font-weight:700;margin-bottom:18px;text-transform:uppercase;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);opacity:.6}
+.hero p.lead{font-size:19px;color:var(--fg2);max-width:60ch;margin-top:20px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px;padding:0;list-style:none}
+.stats li{
+  border:1px solid var(--line);background:var(--surface);border-radius:11px;
+  padding:9px 14px;font-size:14px;color:var(--fg2);
+}
+.stats b{color:var(--fg);font-size:16px;font-variant-numeric:tabular-nums}
+
+/* ---------- generic sections ---------- */
+section{padding:64px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.kicker{
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  font-weight:700;margin-bottom:12px;
+}
+.sub{color:var(--fg2);max-width:70ch;font-size:17.5px;margin-top:14px}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px;counter-reset:s}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 20px;position:relative;
+}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent);
+  display:block;margin-bottom:10px;
+}
+.step h3{margin-bottom:6px}
+.step p{color:var(--fg2);font-size:14.5px;margin:0}
+
+/* ---------- feature blocks ---------- */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;margin-top:38px}
+.feat.rev .txt{order:2}
+.feat .txt h2{margin-bottom:6px}
+.list{list-style:none;padding:0;margin:22px 0 0}
+.list li{position:relative;padding-left:28px;margin-bottom:13px;color:var(--fg2);font-size:16px}
+.list li::before{
+  content:"";position:absolute;left:6px;top:.62em;width:7px;height:7px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px var(--accent-dim);
+}
+.list li b{color:var(--fg);font-weight:650}
+
+/* ---------- screenshots ---------- */
+.shots{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+figure{margin:0}
+.phone{
+  background:#000;border:1px solid var(--line-strong);border-radius:32px;padding:7px;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03);
+  width:min(280px,72vw);cursor:zoom-in;transition:transform .25s ease;
+}
+.phone img{border-radius:26px}
+.phone:hover{transform:translateY(-4px)}
+.plain{
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;
+  cursor:zoom-in;box-shadow:0 20px 40px -24px rgba(0,0,0,.9);
+}
+figcaption{color:var(--fg3);font-size:13px;text-align:center;margin-top:12px;max-width:300px}
+.wide{max-width:640px;margin:34px auto 0}
+.wide figcaption{max-width:none}
+/* inside a two-column feature block the phones are narrower so two fit side by side */
+.feat .shots .phone{width:min(236px,72vw)}
+.feat .shots figcaption{max-width:236px}
+/* stacked variant: full-width text, then a full-width row of screenshots */
+.stacked{margin-top:72px}
+.stacked .txt{max-width:70ch}
+.stacked .shots{margin-top:38px}
+/* four screenshots on one line */
+.row4 .phone{width:min(236px,72vw)}
+.row4 figcaption{max-width:236px}
+
+/* ---------- cards grid ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;
+}
+.card h3{margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.card p{color:var(--fg2);font-size:15px;margin:0}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+
+/* ---------- pro table ---------- */
+.tablewrap{overflow-x:auto;margin-top:32px;border:1px solid var(--line);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;min-width:520px;background:var(--card);font-size:15.5px}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg3);font-weight:700}
+td.c{text-align:center;width:120px;font-variant-numeric:tabular-nums}
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--fg3)}
+
+/* ---------- faq ---------- */
+details{
+  border:1px solid var(--line);border-radius:12px;background:var(--card);
+  padding:16px 20px;margin-bottom:12px;
+}
+details[open]{border-color:var(--line-strong)}
+summary{cursor:pointer;font-weight:650;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--accent);font-weight:700}
+details[open] summary::after{content:"–"}
+details p{color:var(--fg2);font-size:15.5px;margin:12px 0 0}
+
+/* ---------- note ---------- */
+.note{
+  border-left:3px solid var(--gold);background:rgba(227,187,98,.06);
+  padding:14px 18px;border-radius:0 12px 12px 0;color:var(--fg2);font-size:15px;margin-top:26px;
+}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:44px 0 60px;color:var(--fg3);font-size:14px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{color:var(--fg2)}
+
+/* ---------- lightbox ---------- */
+#lb{
+  position:fixed;inset:0;z-index:100;display:none;place-items:center;
+  background:rgba(4,7,6,.94);backdrop-filter:blur(6px);padding:28px;cursor:zoom-out;
+}
+#lb.on{display:grid}
+#lb img{max-height:92vh;max-width:100%;border-radius:14px;box-shadow:0 40px 80px -30px #000}
+
+@media (max-width:900px){
+  .feat{grid-template-columns:1fr;gap:34px}
+  .feat.rev .txt{order:0}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr}
+  section{padding:52px 0}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .bar{height:58px;gap:12px}
+  .hero{padding-top:52px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <div class="tile">▣</div>
+      <div>
+        <small>RETRO</small>
+        <b>CHIP VAULT</b>
+      </div>
+    </div>
+    <nav id="nav">
+      <a href="#apercu">Aperçu</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#encyclopedie">Encyclopédie</a>
+      <a href="#scanner">Scanner</a>
+      <a href="#stock">Stock</a>
+      <a href="#systemes">Systèmes</a>
+      <a href="#demarrage">Démarrage</a>
+      <a href="#confidentialite">Confidentialité</a>
+      <a href="#pro">Pro</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="apercu">
+  <div class="wrap">
+    <div class="eyebrow">Application iPhone &amp; iPad</div>
+    <h1>Le musée de poche<br>des puces rétro.</h1>
+    <p class="lead">
+      Retro Chip Vault réunit trois outils dans une seule app&nbsp;: une <b>encyclopédie</b> de
+      circuits intégrés vintage, un <b>scanner</b> qui identifie une puce à partir de ses
+      marquages, et le <b>gestionnaire de stock</b> de votre atelier. Le tout fonctionne
+      hors ligne, sans compte et sans inscription.
+    </p>
+    <ul class="stats">
+      <li><b>197</b> composants documentés</li>
+      <li><b>76</b> systèmes rétro</li>
+      <li><b>4</b> langues</li>
+      <li><b>0</b> compte requis</li>
+    </ul>
+
+    <div class="shots" style="margin-top:44px">
+      <figure>
+        <div class="phone"><img src="img/accueil.jpg" alt="Écran d'accueil de Retro Chip Vault en thème clair" loading="lazy"></div>
+        <figcaption>L'accueil&nbsp;: scanner, puce du jour, accès rapides, état du stock.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="img/accueil-sombre.jpg" alt="Écran d'accueil en thème sombre" loading="lazy"></div>
+        <figcaption>Thème sombre complet, réglable ou suivant le système.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PARCOURS ================= -->
+<section id="parcours">
+  <div class="wrap">
+    <div class="kicker">Comment ça marche</div>
+    <h2>Quatre gestes, du composant inconnu à la réparation</h2>
+    <p class="sub">
+      L'app suit le cheminement réel d'un réparateur ou d'un collectionneur&nbsp;:
+      on trouve une puce, on cherche à savoir ce qu'elle fait, on note ce qu'on possède,
+      et on s'en sert le jour où une machine ne démarre plus.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <h3>Identifier</h3>
+        <p>Photographiez la puce&nbsp;: le texte du boîtier est lu sur l'appareil et rapproché
+           de la base. Ou tapez simplement sa référence.</p>
+      </div>
+      <div class="step">
+        <h3>Comprendre</h3>
+        <p>Chaque fiche donne le brochage broche par broche, l'histoire du composant,
+           ses fiches techniques et les machines qui l'embarquaient.</p>
+      </div>
+      <div class="step">
+        <h3>Ranger</h3>
+        <p>Ajoutez la puce à votre stock en un geste&nbsp;: quantité, état, emplacement,
+           alerte quand la réserve descend trop bas.</p>
+      </div>
+      <div class="step">
+        <h3>Réparer</h3>
+        <p>Choisissez un symptôme sur une machine&nbsp;: l'app classe les circuits suspects
+           et vous dit lesquels vous avez déjà en tiroir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENCYCLOPÉDIE ================= -->
+<section id="encyclopedie">
+  <div class="wrap">
+    <div class="feat">
+      <div class="txt">
+        <div class="kicker">Encyclopédie</div>
+        <h2>197 composants, documentés à la main</h2>
+        <p class="sub">
+          Processeurs, puces vidéo et sonores, mémoires, logique 74xx, contrôleurs,
+          puces personnalisées Commodore, Nintendo, Sega… Chaque entrée est rédigée,
+          pas aspirée&nbsp;: résumé technique, contexte historique et conseils de réparation.
+        </p>
+        <ul class="list">
+          <li><b>Recherche instantanée</b> par référence, alias, fabricant ou famille&nbsp;—
+              «&nbsp;Z80&nbsp;» remonte le CPU, mais aussi le CTC, le PIO et le SIO.</li>
+          <li><b>Filtres par catégorie</b>&nbsp;: processeur, mémoire, vidéo, son, E/S, logique,
+              puce personnalisée…</li>
+          <li><b>Deux vues</b>&nbsp;: liste dense pour parcourir vite, grille illustrée pour
+              reconnaître un boîtier d'un coup d'œil.</li>
+          <li><b>Boîtiers dessinés</b> à partir des données réelles (nombre de broches,
+              type de boîtier), pas des icônes génériques.</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure>
+          <div class="phone"><img src="img/encyclopedie-grille.jpg" alt="Vue grille de l'encyclopédie" loading="lazy"></div>
+          <figcaption>Vue grille&nbsp;: chaque boîtier est rendu selon ses vraies caractéristiques.</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="img/encyclopedie-recherche.jpg" alt="Recherche Z80 dans l'encyclopédie" loading="lazy"></div>
+          <figcaption>Une recherche «&nbsp;Z80&nbsp;» ramène toute la famille Zilog.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="stacked">
+      <div class="txt">
+        <h2>La fiche d'un composant</h2>
+        <p class="sub">
+          Tout ce qu'on veut savoir en atelier tient sur un seul écran déroulant&nbsp;:
+          à quoi sert la puce, d'où elle vient, ce qui tombe en panne, où elle était montée.
+        </p>
+        <ul class="list">
+          <li><b>À propos</b>&nbsp;— le rôle du composant en deux phrases.</li>
+          <li><b>Histoire</b>&nbsp;— qui l'a conçue, quand, pourquoi elle compte.
+              Traduction automatique <em>sur l'appareil</em>, à la demande.</li>
+          <li><b>Notes de réparation</b>&nbsp;— ce qui grille en pratique et par quoi commencer.</li>
+          <li><b>Utilisé dans</b>&nbsp;— la liste des machines, avec le rôle exact
+              (CPU principal, CPU son, glue logic…).</li>
+          <li><b>Brochage</b> accessible depuis le haut de la fiche, avec l'impression
+              et le partage. Le bouton <b>Fiche technique</b> ouvre le PDF du constructeur
+              — présent pour <b>119 des 197 puces</b> (TI, Motorola, Intel, Zilog, NEC,
+              Yamaha…), mis en cache pour la lecture hors ligne.</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure>
+          <div class="phone"><img src="img/fiche-haut.jpg" alt="Fiche du Zilog Z80" loading="lazy"></div>
+          <figcaption>En-tête de fiche&nbsp;: catégorie, fabricant, boîtier, accès direct au brochage.</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="img/fiche-histoire.jpg" alt="Histoire et notes de réparation du Z80" loading="lazy"></div>
+          <figcaption>Histoire et notes de réparation&nbsp;; «&nbsp;Afficher la traduction&nbsp;» reste optionnel.</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="img/fiche-machines.jpg" alt="Machines utilisant le Z80" loading="lazy"></div>
+          <figcaption>Les machines concernées, les étiquettes, et l'ajout au stock.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="feat" style="margin-top:72px">
+      <div class="txt">
+        <h2>Le brochage, en couleurs</h2>
+        <p class="sub">
+          Le diagramme reprend la disposition physique du boîtier&nbsp;: broche 1 en haut à gauche,
+          numérotation qui redescend puis remonte, repère de détrompeur. Chaque broche est
+          colorée selon son rôle électrique — entrée, sortie, bidirectionnelle,
+          alimentation, non connectée.
+        </p>
+        <ul class="list">
+          <li>Disponible pour <b>les 197 composants</b> de la base.</li>
+          <li>Boîtiers DIP et quad (PLCC/QFP) rendus différemment.</li>
+          <li><b>Impression</b> du brochage pour l'avoir sur l'établi.</li>
+          <li>Un aperçu miniature s'affiche aussi directement dans la vue tableau du stock.</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure>
+          <div class="phone"><img src="img/brochage.jpg" alt="Brochage du Z80 en DIP-40" loading="lazy"></div>
+          <figcaption>Brochage DIP-40 du Z80&nbsp;: 40 broches nommées et colorées par rôle.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCANNER ================= -->
+<section id="scanner">
+  <div class="wrap">
+    <div class="feat rev">
+      <div class="txt">
+        <div class="kicker">Scanner</div>
+        <h2>Pointer la caméra, lire le marquage</h2>
+        <p class="sub">
+          Le scanner lit le texte sérigraphié sur le boîtier et le rapproche de la base.
+          La reconnaissance de texte tourne <b>sur l'appareil</b>&nbsp;: par défaut,
+          aucune image ne quitte l'iPhone.
+        </p>
+        <ul class="list">
+          <li><b>Plusieurs puces par photo</b>&nbsp;: les blocs de texte sont regroupés,
+              chaque puce reconnue devient une carte de résultat.</li>
+          <li><b>Ajout direct au stock</b> avec un compteur de quantité sur la carte.</li>
+          <li><b>IA optionnelle</b>&nbsp;: si vous ajoutez votre propre clé (Apple, OpenAI,
+              Gemini ou un service compatible), elle vient confirmer ou compléter les
+              lectures difficiles. Sans clé, l'app reste parfaitement fonctionnelle.</li>
+          <li><b>Transparence</b>&nbsp;: le panneau «&nbsp;Détails du scan&nbsp;» montre le texte
+              brut détecté, les puces retenues, et dit explicitement si l'IA a été
+              sollicitée ou non.</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure>
+          <div class="phone"><img src="img/scan-details.jpg" alt="Détails du scan : texte détecté et réponse de l'IA" loading="lazy"></div>
+          <figcaption>«&nbsp;Détails du scan&nbsp;»&nbsp;: le texte lu, les puces retenues, et l'IA — ici non sollicitée.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <figure class="wide">
+      <div class="plain"><img src="img/scan-resultat.jpg" alt="Panneau de résultats du scanner : Z80 identifié" loading="lazy"></div>
+      <figcaption>
+        Le panneau de résultats&nbsp;: composants détectés, composants identifiés, quantité,
+        ajout au stock. <em>Capture réalisée au simulateur, sur une image de test&nbsp;—
+        celui-ci n'a pas de caméra.</em>
+      </figcaption>
+    </figure>
+
+    <div class="note">
+      <b>Une puce manque sur la photo&nbsp;?</b> Le panneau propose de la saisir à la main&nbsp;:
+      le scan n'est jamais une impasse, et les lectures incertaines sont signalées comme telles
+      plutôt que présentées comme des certitudes.
+    </div>
+  </div>
+</section>
+
+<!-- ================= STOCK ================= -->
+<section id="stock">
+  <div class="wrap">
+    <div class="feat">
+      <div class="txt">
+        <div class="kicker">Stock</div>
+        <h2>L'inventaire de votre tiroir à composants</h2>
+        <p class="sub">
+          Ajoutez un composant depuis le catalogue&nbsp;: le formulaire arrive pré-rempli
+          (nom, catégorie, fabricant, boîtier, description). Il ne reste qu'à dire
+          combien vous en avez et dans quel état.
+        </p>
+        <ul class="list">
+          <li><b>Quantité, état, emplacement</b> et notes personnelles par référence.</li>
+          <li><b>Alerte de stock bas</b> réglable par composant.</li>
+          <li><b>Vue tableau</b> triable — catégorie, composant, boîtier, quantité, état —
+              avec un aperçu déroulant qui montre la description, les machines et
+              un brochage miniature.</li>
+          <li><b>Graphiques</b>&nbsp;: quantité totale, références uniques, répartition par
+              catégorie et par état.</li>
+          <li>Entrée manuelle possible pour tout ce qui n'est pas dans la base.</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure>
+          <div class="phone"><img src="img/stock-tableau.jpg" alt="Vue tableau du stock" loading="lazy"></div>
+          <figcaption>La vue tableau, triable colonne par colonne.</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="img/stock-apercu.jpg" alt="Aperçu d'une ligne de stock avec brochage" loading="lazy"></div>
+          <figcaption>Touchez une ligne&nbsp;: aperçu, machines concernées et brochage miniature.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="shots" style="margin-top:44px">
+      <figure>
+        <div class="phone"><img src="img/stock-ajout.jpg" alt="Formulaire d'ajout pré-rempli" loading="lazy"></div>
+        <figcaption>Ajout depuis le catalogue&nbsp;: tout est déjà rempli.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="img/stock-graphiques.jpg" alt="Graphiques de répartition du stock" loading="lazy"></div>
+        <figcaption>Répartition du stock par catégorie et par état.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SYSTÈMES ================= -->
+<section id="systemes">
+  <div class="wrap">
+    <div class="feat rev">
+      <div class="txt">
+        <div class="kicker">Systèmes &amp; réparation</div>
+        <h2>76 machines, et les puces qu'elles contiennent</h2>
+        <p class="sub">
+          Ordinateurs et consoles&nbsp;: Amiga, Commodore, Amstrad, Atari, Sinclair, MSX,
+          NES, Master System, Mega Drive… Chaque fiche machine liste ses circuits clés,
+          avec leur rôle.
+        </p>
+        <ul class="list">
+          <li><b>Votre couverture</b>&nbsp;: combien des CI clés de cette machine vous possédez déjà,
+              en pourcentage.</li>
+          <li><b>Pièces manquantes</b>&nbsp;: la liste de ce qu'il vous reste à trouver
+              pour couvrir la machine.</li>
+          <li><b>Défaillances courantes</b>&nbsp;: les pannes typiques puce par puce.</li>
+          <li><b>Journal de réparation</b>&nbsp;: démarrez un projet sur une machine et
+              suivez-en les étapes dans «&nbsp;Mes réparations&nbsp;».</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure>
+          <div class="phone"><img src="img/machine.jpg" alt="Fiche de l'Amiga 500" loading="lazy"></div>
+          <figcaption>Amiga 500&nbsp;: couverture du stock, pièces manquantes, défaillances connues.</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="img/systemes.jpg" alt="Liste des systèmes" loading="lazy"></div>
+          <figcaption>Les machines, groupées par famille.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="feat" style="margin-top:72px">
+      <div class="txt">
+        <h2>Diagnostic&nbsp;: partir du symptôme</h2>
+        <p class="sub">
+          Pas d'image&nbsp;? Pas de son&nbsp;? Le clavier ne répond plus&nbsp;? Choisissez le
+          symptôme sur la machine concernée&nbsp;: l'app classe ses circuits intégrés selon
+          leur probabilité d'être en cause, et vérifie au passage lesquels sont dans votre stock.
+        </p>
+        <ul class="list">
+          <li>Huit symptômes courants&nbsp;: pas d'image, image brouillée, pas de son,
+              clavier HS, ne démarre pas, disquette/cassette, ports/joystick, plantages.</li>
+          <li>Classement <b>Élevé / Faible</b> selon la fonction de la puce dans la machine.</li>
+          <li>Pastille «&nbsp;en stock&nbsp;» / «&nbsp;pas en stock&nbsp;» sur chaque suspect.</li>
+          <li>Un avertissement honnête sous la liste&nbsp;: c'est une <b>suggestion heuristique</b>,
+              pas un verdict — vérifiez le schéma avant de remplacer des pièces.</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <figure>
+          <div class="phone"><img src="img/diagnostic-symptomes.jpg" alt="Choix du symptôme" loading="lazy"></div>
+          <figcaption>On part de ce qu'on observe, pas d'une référence.</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="img/diagnostic-suspects.jpg" alt="Puces suspectes classées" loading="lazy"></div>
+          <figcaption>Suspects classés, avec vérification du stock.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DÉMARRAGE ================= -->
+<section id="demarrage">
+  <div class="wrap">
+    <div class="kicker">Premier lancement</div>
+    <h2>Cinq écrans, puis on est chez soi</h2>
+    <p class="sub">
+      Au premier démarrage, l'app demande la langue — l'écran est écrit dans les quatre
+      langues à la fois, personne n'est perdu — puis présente ses trois piliers avec de
+      vraies puces de la base plutôt que des illustrations génériques. Le tout est
+      passable d'un geste.
+    </p>
+
+    <div class="shots row4" style="margin-top:36px">
+      <figure>
+        <div class="phone"><img src="img/onboarding-langue.jpg" alt="Choix de la langue" loading="lazy"></div>
+        <figcaption>Français, anglais, allemand, espagnol&nbsp;— modifiable ensuite dans les Réglages.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="img/onboarding-bienvenue.jpg" alt="Écran de bienvenue" loading="lazy"></div>
+        <figcaption>Ce que contient la base, annoncé d'emblée.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="img/onboarding-encyclopedie.jpg" alt="Présentation de l'encyclopédie" loading="lazy"></div>
+        <figcaption>Un vrai brochage sert d'illustration.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="img/onboarding-atelier.jpg" alt="Présentation du stock et des réparations" loading="lazy"></div>
+        <figcaption>Stock et réparations, avec les cartes réelles de l'app.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONFIDENTIALITÉ ================= -->
+<section id="confidentialite">
+  <div class="wrap">
+    <div class="kicker">Vie privée &amp; réglages</div>
+    <h2>Hors ligne d'abord</h2>
+    <p class="sub">
+      La base des 197 composants et des 76 machines est embarquée dans l'app.
+      Rien n'est nécessaire pour s'en servir&nbsp;: ni compte, ni réseau, ni inscription.
+    </p>
+
+    <div class="grid3">
+      <div class="card">
+        <h3><span class="dot" style="background:var(--green)"></span>Aucun compte</h3>
+        <p>Pas d'inscription, pas de profil, pas de suivi publicitaire. Vos données
+           d'inventaire restent sur votre appareil.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--accent)"></span>Réseau optionnel</h3>
+        <p>Internet ne sert qu'à deux choses, toutes deux déclenchées par vous&nbsp;:
+           télécharger une fiche technique PDF, ou interroger une IA si vous avez
+           configuré une clé.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--gold)"></span>iCloud sur demande</h3>
+        <p>La synchronisation entre vos appareils est <b>désactivée par défaut</b>&nbsp;:
+           c'est un interrupteur dans les Réglages, pas un réglage imposé.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--pink)"></span>Quatre langues</h3>
+        <p>Interface en français, anglais, allemand et espagnol. La traduction des
+           textes éditoriaux se fait sur l'appareil, et seulement si vous la demandez.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--orange)"></span>Clés IA protégées</h3>
+        <p>Si vous ajoutez une clé d'API, elle est rangée dans le trousseau iOS —
+           jamais dans un fichier de préférences.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:#7ac7e0"></span>Fiches hors ligne</h3>
+        <p>Les PDF téléchargés sont mis en cache sur l'appareil pour être consultés
+           sans réseau&nbsp;; le cache se vide d'un bouton.</p>
+      </div>
+    </div>
+
+    <div class="shots" style="margin-top:44px">
+      <figure>
+        <div class="phone"><img src="img/reglages.jpg" alt="Écran des réglages" loading="lazy"></div>
+        <figcaption>Apparence, langue, fournisseur IA, cache des fiches techniques.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="img/encyclopedie-sombre.jpg" alt="Encyclopédie en thème sombre" loading="lazy"></div>
+        <figcaption>Toute l'app existe en clair et en sombre.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRO ================= -->
+<section id="pro">
+  <div class="wrap">
+    <div class="kicker">Gratuit &amp; Pro</div>
+    <h2>La consultation est gratuite, sans limite</h2>
+    <p class="sub">
+      L'encyclopédie complète, le brochage de tous les composants, les fiches machine,
+      le diagnostic et le scanner sont accessibles sans rien payer. «&nbsp;Pro&nbsp;» est un
+      <b>achat unique</b> — pas un abonnement — qui lève les limites du côté atelier.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Fonction</th><th class="c">Gratuit</th><th class="c">Pro</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Encyclopédie, brochages, fiches machine</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>Scanner et diagnostic par symptôme</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>Inventaire</td><td class="c">20 puces</td><td class="c yes">illimité</td></tr>
+          <tr><td>Projets de réparation</td><td class="c">2 projets</td><td class="c yes">illimité</td></tr>
+          <tr><td>Synchronisation iCloud</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+          <tr><td>Import / export CSV et JSON</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+          <tr><td>Fiche PDF imprimable de n'importe quelle puce</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+          <tr><td>Photos attachées à vos puces</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="kicker">Questions fréquentes</div>
+    <h2>Bon à savoir</h2>
+
+    <div style="margin-top:30px">
+      <details open>
+        <summary>Faut-il une connexion Internet&nbsp;?</summary>
+        <p>Non. La base de données est embarquée dans l'application. Le réseau ne sert
+           qu'à télécharger une fiche technique PDF ou à contacter un service d'IA,
+           et uniquement quand vous le demandez.</p>
+      </details>
+      <details>
+        <summary>Le scanner marche-t-il sans clé d'IA&nbsp;?</summary>
+        <p>Oui. La lecture du marquage utilise la reconnaissance de texte d'iOS,
+           qui fonctionne sur l'appareil et hors ligne. Une clé d'IA n'est qu'un
+           renfort facultatif pour les boîtiers usés ou ambigus.</p>
+      </details>
+      <details>
+        <summary>Mes photos de puces partent-elles quelque part&nbsp;?</summary>
+        <p>Par défaut, non&nbsp;: tout le traitement est local. Si — et seulement si —
+           vous configurez un fournisseur d'IA en ligne, l'image concernée est envoyée
+           à ce service, que vous choisissez vous-même.</p>
+      </details>
+      <details>
+        <summary>Le diagnostic est-il fiable&nbsp;?</summary>
+        <p>C'est une aide au tri, pas un verdict. Le classement s'appuie sur la fonction
+           de chaque puce dans la machine et sur les pannes typiques documentées.
+           L'app l'écrit noir sur blanc sous la liste&nbsp;: vérifiez le schéma avant de
+           dessouder quoi que ce soit.</p>
+      </details>
+      <details>
+        <summary>Puis-je ajouter des composants absents de la base&nbsp;?</summary>
+        <p>Oui, par l'entrée manuelle, et par import JSON pour un lot entier.
+           Vos composants personnels coexistent avec la base d'origine et
+           peuvent être ré-exportés.</p>
+      </details>
+      <details>
+        <summary>Et sur iPad&nbsp;?</summary>
+        <p>L'app est universelle&nbsp;: sur iPad elle passe en barre latérale avec une
+           galerie et une largeur de lecture confortable, avec les mêmes données.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Soheil Ramezani — Retro Chip Vault</div>
+    <div>
+      <a href="../privacy.html">Politique de confidentialité</a> ·
+      <a href="mailto:sramezani52@gmail.com">Support</a>
+    </div>
+  </div>
+</footer>
+
+<div id="lb"><img src="" alt=""></div>
+
+<script>
+// Lightbox — click any screenshot to see it full size.
+const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+document.querySelectorAll('.phone img, .plain img').forEach(img => {
+  img.parentElement.addEventListener('click', () => {
+    lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('on');
+  });
+});
+lb.addEventListener('click', () => lb.classList.remove('on'));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+
+// Scrollspy — highlight the section currently in view.
+const links = [...document.querySelectorAll('#nav a')];
+const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+targets.forEach(t => spy.observe(t));
+</script>
+
+</body>
+</html>

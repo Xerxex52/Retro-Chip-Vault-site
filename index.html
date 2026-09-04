@@ -1,47 +1,200 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Retro Chip Vault — Support</title>
-<style>
-  :root{
-    --bg:#0a100d; --fg:#eef1ea; --fg2:#93a39a; --gold:#e3bb62; --accent:#7871ef;
-    --card:#152219;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;background:var(--bg);color:var(--fg);
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
-    line-height:1.6;-webkit-font-smoothing:antialiased;
-    min-height:100vh;display:flex;align-items:center;justify-content:center;
-  }
-  .card{max-width:520px;padding:48px 32px;text-align:center;}
-  .logo{
-    font-weight:900;font-size:34px;color:var(--gold);letter-spacing:.02em;line-height:1.05;
-  }
-  .logo small{display:block;font-size:.5em;color:var(--fg);}
-  .tag{color:var(--fg2);font-size:16px;margin:16px 0 32px;}
-  .links{display:flex;flex-direction:column;gap:12px;}
-  .btn{
-    display:block;padding:14px 20px;border-radius:12px;text-decoration:none;
-    font-weight:600;font-size:15.5px;
-    background:var(--card);color:var(--fg);border:1px solid rgba(255,255,255,.08);
-  }
-  .btn.primary{background:var(--accent);color:#fff;border-color:transparent;}
-  .foot{margin-top:36px;font-size:12.5px;color:var(--fg2);}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070b">
+  <meta name="description" content="Retro Chip Vault identifie les puces rétro, organise votre stock et accompagne chaque réparation sur iPhone et iPad.">
+  <title>Retro Chip Vault — L’atelier des machines qui méritent de durer</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Retro Chip Vault — Identifiez. Inventoriez. Réparez.">
+  <meta property="og:description" content="L’atelier des collectionneurs de puces et de machines rétro, sur iPhone et iPad.">
+  <meta property="og:image" content="https://xerxex52.github.io/Retro-Chip-Vault-site/assets/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Retro Chip Vault — Identifiez. Inventoriez. Réparez.">
+  <meta name="twitter:description" content="L’atelier des collectionneurs de puces et de machines rétro, sur iPhone et iPad.">
+  <meta name="twitter:image" content="https://xerxex52.github.io/Retro-Chip-Vault-site/assets/social-preview.png">
+  <link rel="canonical" href="https://xerxex52.github.io/Retro-Chip-Vault-site/">
+  <link rel="alternate" hreflang="fr" href="index.html">
+  <link rel="alternate" hreflang="en" href="en/">
+  <link rel="alternate" hreflang="de" href="de/">
+  <link rel="alternate" hreflang="es" href="es/">
+  <link rel="alternate" hreflang="x-default" href="index.html">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="card">
-    <div class="logo">RETRO CHIP<small>VAULT</small></div>
-    <p class="tag">The museum &amp; inventory manager for retro chips.<br>
-       Le musée et gestionnaire d'inventaire pour puces rétro.</p>
-    <div class="links">
-      <a class="btn primary" href="mailto:sramezani52@gmail.com">Support — sramezani52@gmail.com</a>
-      <a class="btn" href="privacy.html">Privacy Policy / Politique de confidentialité</a>
-    </div>
-    <p class="foot">© 2026 Soheil Ramezani</p>
-  </div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Retro Chip Vault — Accueil">
+      <img src="assets/app-icon.png" alt="" width="46" height="46">
+      <span><small>RETRO</small> CHIP <b>VAULT</b></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#reparations">Réparations</a>
+      <a href="#versions">Versions</a>
+      <a href="guide/">Guide</a>
+    </nav>
+    <div class="header-actions"><div class="lang-switch" aria-label="Choisir la langue"><a class="is-active" href="index.html" lang="fr" aria-current="page">FR</a><a href="en/" lang="en">EN</a><a href="de/" lang="de">DE</a><a href="es/" lang="es">ES</a></div><a class="header-cta" href="#decouvrir">Découvrir l’app</a></div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> POUR CEUX QUI RÉPARENT, PAS CEUX QUI JETTENT</p>
+        <h1 id="hero-title">Chaque puce a une histoire.<br><em>Gardez aussi celle de vos réparations.</em></h1>
+        <p class="hero-lead">Identifiez une puce depuis une photo, retrouvez son brochage, organisez votre stock et documentez chaque machine remise en vie.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#decouvrir">Voir comment ça marche <span aria-hidden="true">↓</span></a>
+          <a class="button button-quiet" href="guide/">Consulter le guide <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-proof" aria-label="Points forts">
+          <span><b>198</b> puces documentées</span>
+          <span><b>76</b> machines cartographiées</span>
+          <span><b>4</b> langues</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Aperçu de Retro Chip Vault sur iPhone">
+        <div class="halo"></div>
+        <div class="poster poster-back" aria-hidden="true">
+          <img src="assets/iphone-scan.png" alt="">
+        </div>
+        <div class="poster poster-front">
+          <img src="assets/iphone-home.png" alt="Page d’accueil de Retro Chip Vault sur iPhone">
+        </div>
+        <div class="floating-chip chip-z80"><i></i><span>Z80</span><small>CPU · Zilog</small></div>
+        <div class="floating-chip chip-6502"><i></i><span>6502</span><small>CPU · MOS</small></div>
+      </div>
+    </section>
+
+    <section class="signal-strip" aria-label="Promesse de l’application">
+      <p><span>01</span> Identifier</p><i></i>
+      <p><span>02</span> Inventorier</p><i></i>
+      <p><span>03</span> Réparer</p><i></i>
+      <p><span>04</span> Transmettre</p>
+    </section>
+
+    <section class="section-intro" id="decouvrir">
+      <p class="section-kicker">UNE SEULE APP. TOUT L’ATELIER.</p>
+      <h2>De la puce inconnue à la machine réparée.</h2>
+      <p>Retro Chip Vault relie ce qui manque souvent aux collectionneurs : l’identification, la documentation, le stock et l’historique de réparation.</p>
+    </section>
+
+    <section class="workflow" aria-label="Méthode Retro Chip Vault">
+      <article><span>01</span><div><h3>Photographiez</h3><p>Cadrez une ou plusieurs puces. Les marquages sont lus directement depuis l’image.</p></div></article>
+      <article><span>02</span><div><h3>Identifiez</h3><p>Retrouvez la référence, le fabricant, le rôle, le brochage et les machines compatibles.</p></div></article>
+      <article><span>03</span><div><h3>Documentez</h3><p>Ajoutez au stock et rattachez chaque intervention à votre projet de réparation.</p></div></article>
+    </section>
+
+    <section class="showcase section-shell" id="fonctionnalites">
+      <div class="showcase-copy">
+        <p class="section-kicker">L’OUTIL QUI SUIT VOTRE GESTE</p>
+        <h2>Moins de recherches.<br>Plus de machines sauvées.</h2>
+        <p class="section-lead">Passez de la caméra à votre stock sans recopier une référence. Chaque écran reste centré sur le prochain geste utile.</p>
+        <div class="feature-tabs" role="tablist" aria-label="Aperçus des fonctionnalités">
+          <button class="feature-tab is-active" role="tab" aria-selected="true" data-image="assets/iphone-scan.png" data-label="Détection de plusieurs puces" data-index="01"><span>01</span><b>Scanner</b><small>Plusieurs puces, une photo</small></button>
+          <button class="feature-tab" role="tab" aria-selected="false" data-image="assets/iphone-inventory.png" data-label="Inventaire organisé" data-index="02"><span>02</span><b>Inventorier</b><small>Quantités, état et emplacement</small></button>
+          <button class="feature-tab" role="tab" aria-selected="false" data-image="assets/iphone-systems.png" data-label="Suivi de réparation" data-index="03"><span>03</span><b>Réparer</b><small>Un historique par machine</small></button>
+        </div>
+      </div>
+      <div class="showcase-media">
+        <div class="showcase-glow"></div>
+        <img id="feature-image" src="assets/iphone-scan.png" alt="Détection de plusieurs puces dans Retro Chip Vault">
+        <div class="media-label"><span id="feature-index">01</span><b id="feature-label">Détection de plusieurs puces</b></div>
+      </div>
+    </section>
+
+    <section class="extra-screens section-shell" aria-label="Autres écrans de l’application">
+      <div class="extra-screen-copy">
+        <p class="section-kicker">ET AUSSI DANS L’APP</p>
+        <h2>La documentation devient un outil de diagnostic.</h2>
+        <p>Explorez les composants visuellement, puis partez d’une machine et de ses symptômes pour retrouver les puces à contrôler en priorité.</p>
+      </div>
+      <figure><div><img src="assets/iphone-encyclopedia.png" alt="Encyclopédie des puces dans Retro Chip Vault"></div><figcaption><span>01</span><b>Encyclopédie visuelle</b><small>Recherche, familles et composants</small></figcaption></figure>
+      <figure><div><img src="assets/iphone-systems.png" alt="Systèmes et réparations dans Retro Chip Vault"></div><figcaption><span>02</span><b>Systèmes &amp; diagnostic</b><small>Machines, symptômes et réparations</small></figcaption></figure>
+    </section>
+
+    <section class="knowledge-grid section-shell" aria-label="Contenu de l’encyclopédie">
+      <article class="metric-card metric-main"><p class="section-kicker">UNE BASE FAITE POUR L’ÉTABLI</p><strong>198</strong><h3>puces rétro documentées</h3><p>CPU, vidéo, son, mémoire, logique et composants sur mesure.</p></article>
+      <article class="metric-card"><strong>119</strong><h3>fiches constructeur</h3><p>Consultables et mises en cache pour l’atelier.</p></article>
+      <article class="metric-card"><strong>76</strong><h3>machines classiques</h3><p>Amiga, Commodore, Amstrad, Atari, Apple, consoles et arcade.</p></article>
+      <article class="metric-card chip-card" aria-label="Exemples de puces"><div class="mini-chip">Z80</div><div class="mini-chip">6502</div><div class="mini-chip">SID</div><p>Le bon composant, au bon endroit.</p></article>
+    </section>
+
+    <section class="repair-story section-shell" id="reparations">
+      <div class="repair-media"><img src="assets/ipad-home.png" alt="Tableau de bord Retro Chip Vault sur iPad"></div>
+      <div class="repair-copy">
+        <p class="section-kicker">LA RÉPARATION COMME FIL CONDUCTEUR</p>
+        <h2>Votre atelier ne s’arrête pas à l’inventaire.</h2>
+        <p>Créez un projet par machine, notez les symptômes, gardez les composants suspects et consignez chaque pièce remplacée. Quand vous reprenez une réparation des semaines plus tard, toute l’histoire est là.</p>
+        <ul class="check-list"><li><span>✓</span> Journal chronologique par machine</li><li><span>✓</span> Pièces utilisées reliées au stock</li><li><span>✓</span> Photos, notes et statut d’avancement</li></ul>
+      </div>
+    </section>
+
+    <section class="device-section section-shell">
+      <div class="device-copy">
+        <p class="section-kicker">PENSÉ POUR IPHONE ET IPAD</p>
+        <h2>Dans la poche sur le terrain.<br>En grand sur l’établi.</h2>
+        <p>Scannez rapidement sur iPhone. Retrouvez une vue complète du stock, des alertes et des réparations sur iPad. Votre atelier vous suit sans changer vos habitudes.</p>
+        <div class="language-row" aria-label="Langues disponibles"><span>FR</span><span>EN</span><span>DE</span><span>ES</span></div>
+      </div>
+      <div class="device-media"><img class="ipad-shot" src="assets/ipad-repair.png" alt="Suivi de réparation sur iPad"><img class="iphone-shot" src="assets/iphone-home.png" alt="Accueil de Retro Chip Vault sur iPhone"></div>
+    </section>
+
+    <section class="plans section-shell" id="versions">
+      <div class="plans-heading">
+        <p class="section-kicker">COMMENCEZ SIMPLEMENT. ÉVOLUEZ QUAND L’ATELIER GRANDIT.</p>
+        <h2>Deux niveaux,<br>la même encyclopédie.</h2>
+        <p>Les fonctions de découverte et d’identification restent accessibles dans la version de base. Pro ajoute les outils destinés aux collections et aux réparations qui prennent de l’ampleur.</p>
+      </div>
+      <div class="plan-grid">
+        <article class="plan-card base-plan">
+          <div class="plan-title"><span>VERSION DE BASE</span><h3>Pour découvrir et commencer</h3><p>Sans achat</p></div>
+          <ul>
+            <li><b>198 puces</b> dans l’encyclopédie</li>
+            <li>Scan photo et identification</li>
+            <li>Brochages, histoire et notes de panne</li>
+            <li><b>76 machines</b> et vérificateur de symptômes</li>
+            <li>Inventaire jusqu’à <b>20 puces</b></li>
+            <li>Jusqu’à <b>2 projets</b> de réparation</li>
+          </ul>
+        </article>
+        <article class="plan-card pro-plan">
+          <div class="plan-title"><span>RETRO CHIP VAULT PRO</span><h3>Pour gérer tout l’atelier</h3><p class="plan-price"><strong>9,99&nbsp;€</strong><small>Achat unique · sans abonnement</small></p></div>
+          <ul>
+            <li><b>Tout ce qui est inclus</b> dans la version de base</li>
+            <li>Inventaire sans limite</li>
+            <li>Projets de réparation sans limite</li>
+            <li>Synchronisation iCloud iPhone &amp; iPad</li>
+            <li>Import et export CSV &amp; JSON</li>
+            <li>Fiches PDF imprimables et photos des puces</li>
+          </ul>
+          <a href="mailto:sramezani52@gmail.com?subject=Retro%20Chip%20Vault%20Pro">Être prévenu du lancement <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="plans-note">L’achat Pro est non consommable. Les fonctionnalités exactes restent visibles dans l’app avant validation de l’achat.</p>
+    </section>
+
+    <section class="trust-row section-shell">
+      <article><span class="trust-icon">⌁</span><h3>Lecture sur l’appareil</h3><p>La reconnaissance des marquages peut fonctionner directement sur votre iPhone ou iPad.</p></article>
+      <article><span class="trust-icon">◇</span><h3>Vos données restent à vous</h3><p>Synchronisation iCloud au choix et clés de fournisseurs conservées dans le Trousseau.</p></article>
+      <article><span class="trust-icon">∞</span><h3>Achat unique</h3><p>Une formule Pro pour lever les limites d’inventaire, de réparations et d’export.</p></article>
+    </section>
+
+    <section class="final-cta section-shell">
+      <img src="assets/app-icon.png" alt="Icône Retro Chip Vault" width="112" height="112">
+      <p class="section-kicker">RETRO CHIP VAULT</p>
+      <h2>Les machines d’hier<br>méritent les outils d’aujourd’hui.</h2>
+      <p>Disponible prochainement sur iPhone et iPad.</p>
+      <div class="hero-actions"><a class="button button-primary" href="mailto:sramezani52@gmail.com?subject=Prévenez-moi%20du%20lancement%20de%20Retro%20Chip%20Vault">Me prévenir du lancement <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="guide/">Explorer le guide</a></div>
+    </section>
+  </main>
+  <footer>
+    <a class="brand footer-brand" href="#top"><img src="assets/app-icon.png" alt="" width="40" height="40"><span><small>RETRO</small> CHIP <b>VAULT</b></span></a>
+    <p>Conçu pour celles et ceux qui refusent de laisser disparaître une machine réparable.</p>
+    <div><a href="guide/">Guide</a><a href="privacy.html">Confidentialité</a><a href="mailto:sramezani52@gmail.com">Support</a></div>
+    <small>© 2026 Soheil Ramezani</small>
+  </footer>
+  <script src="script.js"></script>
 </body>
 </html>
